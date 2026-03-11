@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Restaurant;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,12 +14,18 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
+            'restaurant_name' => 'required|string|max:255',
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users',
             'password' => 'required|min:8|confirmed',
         ]);
 
+        $restaurant = Restaurant::create([
+            'name' => $request->restaurant_name,
+        ]);
+
         $user  = User::create([
+            'restaurant_id' => $restaurant->id,
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
@@ -46,7 +53,8 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $user  = Auth::user();
+        /** @var User $user */
+        $user = $request->user();
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
