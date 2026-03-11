@@ -1,0 +1,5 @@
+$kind: http-request
+name: update categories
+url: ""
+method: GET
+order: 4487298818233387

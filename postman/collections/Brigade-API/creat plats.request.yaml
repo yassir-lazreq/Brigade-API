@@ -1,0 +1,5 @@
+$kind: http-request
+name: creat plats
+url: ""
+method: GET
+order: 4430033369126474

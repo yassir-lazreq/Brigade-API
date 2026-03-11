@@ -1,0 +1,5 @@
+$kind: http-request
+name: logout
+url: ""
+method: GET
+order: 4503598349205631

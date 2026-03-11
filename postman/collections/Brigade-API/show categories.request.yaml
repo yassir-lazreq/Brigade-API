@@ -1,0 +1,5 @@
+$kind: http-request
+name: show categories
+url: ""
+method: GET
+order: 3904611211543059

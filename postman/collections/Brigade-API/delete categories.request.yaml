@@ -1,0 +1,5 @@
+$kind: http-request
+name: delete categories
+url: ""
+method: GET
+order: 4503593381459778

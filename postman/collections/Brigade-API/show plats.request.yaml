@@ -1,0 +1,5 @@
+$kind: http-request
+name: show plats
+url: ""
+method: GET
+order: 4444857385936883
