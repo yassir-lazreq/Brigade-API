@@ -10,6 +10,30 @@
             "item": [
                 {
                     "name": "Register",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Register status is 201', function () {",
+                                    "  pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test('Register returns token and user', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('token');",
+                                    "  pm.expect(json).to.have.property('user');",
+                                    "  pm.expect(json.user).to.have.property('restaurant_id');",
+                                    "});",
+                                    "",
+                                    "pm.test('Register response time is acceptable', function () {",
+                                    "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "POST",
                         "header": [
@@ -46,13 +70,25 @@
                             "listen": "test",
                             "script": {
                                 "exec": [
+                                    "pm.test('Login status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Login returns bearer token and user', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('token');",
+                                    "  pm.expect(json).to.have.property('token_type');",
+                                    "  pm.expect(json).to.have.property('user');",
+                                    "});",
+                                    "",
                                     "if (pm.response.code === 200) {",
                                     "  var json = pm.response.json();",
-                                    "  if (json.token) {",
-                                    "    pm.collectionVariables.set('token', json.token);",
-                                    "  }",
+                                    "  if (json.token) pm.collectionVariables.set('token', json.token);",
                                     "}",
-                                    ""
+                                    "",
+                                    "pm.test('Login response time is acceptable', function () {",
+                                    "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                                    "});"
                                 ],
                                 "type": "text/javascript"
                             }
@@ -89,6 +125,26 @@
                 },
                 {
                     "name": "User",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('User status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('User response contains profile fields', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('email');",
+                                    "  pm.expect(json).to.have.property('restaurant_id');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "GET",
                         "header": [
@@ -116,6 +172,24 @@
                 },
                 {
                     "name": "Logout",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Logout status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Logout returns success message', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('message');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "POST",
                         "header": [
@@ -153,13 +227,20 @@
                             "listen": "test",
                             "script": {
                                 "exec": [
+                                    "pm.test('Create category status is 201', function () {",
+                                    "  pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test('Create category returns entity', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('name');",
+                                    "});",
+                                    "",
                                     "if (pm.response.code === 201) {",
                                     "  var json = pm.response.json();",
-                                    "  if (json.id) {",
-                                    "    pm.collectionVariables.set('category_id', json.id);",
-                                    "  }",
-                                    "}",
-                                    ""
+                                    "  if (json.id) pm.collectionVariables.set('category_id', json.id);",
+                                    "}"
                                 ],
                                 "type": "text/javascript"
                             }
@@ -200,6 +281,25 @@
                 },
                 {
                     "name": "List Categories",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('List categories status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('List categories has data array', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('data');",
+                                    "  pm.expect(json.data).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "GET",
                         "header": [
@@ -227,6 +327,25 @@
                 },
                 {
                     "name": "Show Category",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Show category status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Show category includes id and name', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('name');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "GET",
                         "header": [
@@ -255,6 +374,24 @@
                 },
                 {
                     "name": "Update Category",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Update category status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Updated category name is returned', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('name');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "PUT",
                         "header": [
@@ -291,6 +428,24 @@
                 },
                 {
                     "name": "Delete Category",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Delete category status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Delete category returns message', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('message');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "DELETE",
                         "header": [
@@ -329,13 +484,21 @@
                             "listen": "test",
                             "script": {
                                 "exec": [
+                                    "pm.test('Create plat status is 201', function () {",
+                                    "  pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test('Create plat returns entity', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('name');",
+                                    "  pm.expect(json).to.have.property('price');",
+                                    "});",
+                                    "",
                                     "if (pm.response.code === 201) {",
                                     "  var json = pm.response.json();",
-                                    "  if (json.id) {",
-                                    "    pm.collectionVariables.set('plat_id', json.id);",
-                                    "  }",
-                                    "}",
-                                    ""
+                                    "  if (json.id) pm.collectionVariables.set('plat_id', json.id);",
+                                    "}"
                                 ],
                                 "type": "text/javascript"
                             }
@@ -376,6 +539,25 @@
                 },
                 {
                     "name": "List Plats",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('List plats status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('List plats has data array', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('data');",
+                                    "  pm.expect(json.data).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "GET",
                         "header": [
@@ -403,6 +585,25 @@
                 },
                 {
                     "name": "Show Plat",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Show plat status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Show plat includes id and name', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('name');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "GET",
                         "header": [
@@ -431,6 +632,25 @@
                 },
                 {
                     "name": "Update Plat",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Update plat status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Updated plat fields are returned', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('id');",
+                                    "  pm.expect(json).to.have.property('price');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "PUT",
                         "header": [
@@ -467,6 +687,24 @@
                 },
                 {
                     "name": "Delete Plat",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Delete plat status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Delete plat returns message', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('message');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "DELETE",
                         "header": [
@@ -495,6 +733,27 @@
                 },
                 {
                     "name": "Attach Plats To Category",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Attach plats status is 200', function () {",
+                                    "  pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Attach plats returns category with plats', function () {",
+                                    "  var json = pm.response.json();",
+                                    "  pm.expect(json).to.have.property('message');",
+                                    "  pm.expect(json).to.have.property('category');",
+                                    "  pm.expect(json.category).to.have.property('plats');",
+                                    "  pm.expect(json.category.plats).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
                     "request": {
                         "method": "POST",
                         "header": [
