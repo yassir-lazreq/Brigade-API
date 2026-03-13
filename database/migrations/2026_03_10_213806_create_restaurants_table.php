@@ -17,6 +17,10 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->timestamps();
         });
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreign('restaurant_id')->references('id')->on('restaurants')->nullOnDelete();
+        });
     }
 
     /**
@@ -24,6 +28,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['restaurant_id']);
+        });
+
         Schema::dropIfExists('restaurants');
     }
 };

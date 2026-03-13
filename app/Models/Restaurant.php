@@ -11,7 +11,7 @@ class Restaurant extends Model
         'name',
         'description',
     ];
-
+    
     public function users(): HasMany
     {
         return $this->hasMany(User::class);

@@ -1,2 +1,55 @@
 $kind: collection
 name: Brigade-API
+description: >-
+  ## Brigade-API
+
+
+  This collection groups the core endpoints for the **Brigade API** project,
+  covering authentication and basic CRUD-style operations for key resources.
+
+
+  ### What’s inside
+
+
+  #### Authentication
+
+
+  - **registration** — user registration
+      
+  - **login** — user login / token creation
+      
+  - **logout** — user logout / token revocation
+      
+  - **user** — fetch the current authenticated user profile
+      
+
+  #### Categories
+
+
+  - **show categories** — list categories
+      
+  - **creat categories** — create a category
+      
+  - **update categories** — update a category
+      
+  - **delete categories** — delete a category
+      
+
+  #### Plats
+
+
+  - **show plats** — list plats
+      
+  - **creat plats** — create a plat
+      
+  - **update plats** — update a plat
+      
+  - **delete plats** — delete a plat
+      
+
+  ### Notes
+
+
+  - This collection is intended to be run against your configured API base URL
+  (environment/collection variable), and some endpoints (like **user**, and most
+  create/update/delete operations) typically require authentication.
